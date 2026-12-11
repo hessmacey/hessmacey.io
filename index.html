@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alex Morgan | Data Scientist</title>
+  <meta name="description" content="Portfolio of Alex Morgan, a data scientist turning messy data into decisions.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0d0f12;
+      --surface: #14171c;
+      --surface-2: #1b1f26;
+      --border: #272c35;
+      --text: #d7dce3;
+      --muted: #8b93a1;
+      --accent: #5eead4;
+      --accent-dim: rgba(94, 234, 212, 0.12);
+      --nav-h: 64px;
+      --mono: "JetBrains Mono", "Courier Prime", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Courier New", monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 16px); }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+    .container { width: min(1040px, 100% - 48px); margin-inline: auto; }
+
+    /* ---------- Navbar ---------- */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--nav-h);
+      background: rgba(13, 15, 18, 0.85);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { font-weight: 700; letter-spacing: -0.02em; }
+    .brand span { color: var(--accent); }
+
+    .nav-links { display: flex; align-items: center; gap: 8px; list-style: none; }
+    .nav-links > li { position: relative; }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      font: inherit;
+      font-size: 0.9rem;
+      color: var(--muted);
+      background: none;
+      border: 0;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: color .2s, background .2s;
+    }
+    .nav-link:hover, .nav-link.active { color: var(--text); background: var(--surface-2); }
+    .caret { width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform .2s; }
+    .has-dropdown.open .caret { transform: rotate(-135deg) translateY(-2px); }
+
+    .dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 280px;
+      padding: 8px;
+      margin-top: 8px;
+      list-style: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-6px);
+      transition: opacity .18s, transform .18s, visibility .18s;
+    }
+    /* invisible bridge so the menu doesn't close while moving the mouse */
+    .dropdown::before { content: ""; position: absolute; top: -10px; left: 0; right: 0; height: 10px; }
+    .has-dropdown.open .dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+    @media (hover: hover) and (min-width: 721px) {
+      .has-dropdown:hover .dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+      .has-dropdown:hover .caret { transform: rotate(-135deg) translateY(-2px); }
+    }
+
+    .dropdown a {
+      display: block;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      transition: background .15s, color .15s;
+    }
+    .dropdown a small { display: block; color: var(--muted); font-size: 0.75rem; }
+    .dropdown a:hover, .dropdown a:focus-visible { background: var(--accent-dim); color: var(--accent); }
+    .dropdown .all { border-top: 1px solid var(--border); margin-top: 6px; padding-top: 12px; border-radius: 0 0 6px 6px; color: var(--accent); }
+
+    .menu-toggle {
+      display: none;
+      width: 42px; height: 42px;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .menu-toggle span { display: block; width: 18px; height: 2px; background: currentColor; transition: transform .25s, opacity .25s; }
+    .menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: clamp(72px, 14vw, 160px) 0 clamp(56px, 10vw, 110px); }
+    .eyebrow { color: var(--accent); font-size: 0.85rem; margin-bottom: 20px; }
+    .eyebrow::before { content: "$ "; color: var(--muted); }
+    h1 {
+      font-size: clamp(2rem, 6vw, 3.75rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+      min-height: 2.3em;
+    }
+    .cursor {
+      display: inline-block;
+      width: 0.55em; height: 1em;
+      margin-left: 4px;
+      background: var(--accent);
+      vertical-align: -0.12em;
+      animation: blink 1s steps(1) infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+    .hero p.lead { max-width: 60ch; margin-top: 24px; color: var(--muted); font-size: 1.02rem; }
+    .hero p.lead strong { color: var(--text); font-weight: 500; }
+
+    .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+    .btn {
+      padding: 12px 20px;
+      font-size: 0.9rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      transition: transform .15s, background .2s, border-color .2s;
+    }
+    .btn:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .btn.primary { background: var(--accent); color: #06201c; border-color: var(--accent); font-weight: 700; }
+    .btn.primary:hover { background: #7ff3e1; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      margin-top: 64px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .stat { background: var(--surface); padding: 22px 24px; }
+    .stat b { display: block; font-size: 1.7rem; color: var(--accent); letter-spacing: -0.02em; }
+    .stat span { font-size: 0.8rem; color: var(--muted); }
+
+    /* ---------- Sections ---------- */
+    section { padding: 72px 0; border-top: 1px solid var(--border); }
+    .section-title { font-size: 0.85rem; color: var(--accent); margin-bottom: 8px; }
+    .section-title::before { content: "// "; color: var(--muted); }
+    h2 { font-size: clamp(1.5rem, 4vw, 2.1rem); letter-spacing: -0.02em; margin-bottom: 32px; }
+
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .card {
+      display: block;
+      padding: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      transition: transform .2s, border-color .2s;
+    }
+    .card:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+    .card p { font-size: 0.88rem; color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+    .tags span { font-size: 0.72rem; padding: 2px 8px; border-radius: 4px; background: var(--accent-dim); color: var(--accent); }
+
+    .about-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; }
+    .about-grid p { color: var(--muted); margin-bottom: 16px; }
+    .about-grid p strong { color: var(--text); font-weight: 500; }
+    .skills { list-style: none; }
+    .skills li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px dashed var(--border); font-size: 0.88rem; }
+    .skills li span:first-child { color: var(--muted); }
+
+    /* ---------- Footer ---------- */
+    footer { border-top: 1px solid var(--border); background: var(--surface); padding: 56px 0 40px; }
+    .footer-inner { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px; }
+    footer h2 { margin-bottom: 8px; font-size: 1.4rem; }
+    footer p { color: var(--muted); font-size: 0.9rem; }
+    .social { display: flex; gap: 12px; flex-wrap: wrap; }
+    .social a {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 12px 18px;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      transition: border-color .2s, color .2s, transform .15s;
+    }
+    .social a:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+    .social svg { width: 18px; height: 18px; fill: currentColor; }
+    .copyright { margin-top: 40px; font-size: 0.78rem; color: var(--muted); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 720px) {
+      .menu-toggle { display: inline-flex; }
+      .nav-links {
+        position: absolute;
+        top: var(--nav-h);
+        left: 0; right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        padding: 12px 24px 20px;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+        max-height: calc(100vh - var(--nav-h));
+        overflow-y: auto;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-8px);
+        transition: opacity .2s, transform .2s, visibility .2s;
+      }
+      .nav-links.open { opacity: 1; visibility: visible; transform: none; }
+      .nav-link { width: 100%; justify-content: space-between; padding: 14px 12px; font-size: 1rem; }
+
+      /* dropdown becomes an inline accordion */
+      .dropdown {
+        position: static;
+        min-width: 0;
+        margin: 0;
+        padding: 0 0 0 12px;
+        border: 0;
+        border-left: 1px solid var(--border);
+        border-radius: 0;
+        box-shadow: none;
+        background: transparent;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height .3s ease;
+      }
+      .dropdown::before { display: none; }
+      .has-dropdown.open .dropdown { max-height: 420px; margin: 4px 0 8px 12px; }
+
+      .stats { grid-template-columns: 1fr; }
+      .about-grid { grid-template-columns: 1fr; gap: 32px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+      section { padding: 56px 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand">alex<span>.</span>morgan</a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+
+        <li class="has-dropdown" id="projectsItem">
+          <button class="nav-link" id="projectsBtn" aria-haspopup="true" aria-expanded="false" aria-controls="projectsMenu">
+            Projects <i class="caret"></i>
+          </button>
+          <ul class="dropdown" id="projectsMenu">
+            <li><a href="projects/churn-prediction.html">Customer Churn Prediction<small>Gradient boosting · scikit-learn</small></a></li>
+            <li><a href="projects/demand-forecasting.html">Demand Forecasting<small>Time series · Prophet</small></a></li>
+            <li><a href="projects/nlp-sentiment.html">NLP Sentiment Analysis<small>Transformers · PyTorch</small></a></li>
+            <li><a href="projects/recommender-system.html">Recommender System<small>Matrix factorization · Spark</small></a></li>
+            <li><a href="#projects" class="all">View all projects →</a></li>
+          </ul>
+        </li>
+
+        <li><a href="#about" class="nav-link">About</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="home" style="border-top:0;padding-top:clamp(72px,14vw,160px)">
+      <div class="container">
+        <p class="eyebrow">whoami</p>
+        <h1><span id="typed" data-text="I turn messy data into decisions that matter."></span><span class="cursor" aria-hidden="true"></span></h1>
+        <p class="lead">
+          Hi, I'm <strong>Alex Morgan</strong>, a data scientist with 6+ years building
+          <strong>machine learning systems</strong>, forecasting models, and analytics pipelines
+          that ship to production and move real business metrics.
+        </p>
+        <div class="cta">
+          <a href="#projects" class="btn primary">See my work</a>
+          <a href="#contact" class="btn">Get in touch</a>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><b>40+</b><span>models shipped to production</span></div>
+          <div class="stat"><b>$12M</b><span>annual impact delivered</span></div>
+          <div class="stat"><b>6 yrs</b><span>turning data into strategy</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <div class="container">
+        <p class="section-title">projects</p>
+        <h2>Selected work</h2>
+        <div class="cards">
+          <a class="card" href="projects/churn-prediction.html">
+            <h3>Customer Churn Prediction</h3>
+            <p>Cut churn by 18% with a gradient-boosted model and targeted retention campaigns.</p>
+            <div class="tags"><span>Python</span><span>XGBoost</span><span>SQL</span></div>
+          </a>
+          <a class="card" href="projects/demand-forecasting.html">
+            <h3>Demand Forecasting</h3>
+            <p>Hierarchical forecasts across 2,000 SKUs, reducing stockouts by 27%.</p>
+            <div class="tags"><span>Prophet</span><span>Airflow</span><span>BigQuery</span></div>
+          </a>
+          <a class="card" href="projects/nlp-sentiment.html">
+            <h3>NLP Sentiment Analysis</h3>
+            <p>Fine-tuned transformers to classify support tickets and surface product issues.</p>
+            <div class="tags"><span>PyTorch</span><span>HuggingFace</span><span>FastAPI</span></div>
+          </a>
+          <a class="card" href="projects/recommender-system.html">
+            <h3>Recommender System</h3>
+            <p>Personalized recommendations lifting click-through rate by 14%.</p>
+            <div class="tags"><span>Spark</span><span>ALS</span><span>AWS</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <div class="container">
+        <p class="section-title">about</p>
+        <h2>A bit about me</h2>
+        <div class="about-grid">
+          <div>
+            <p>I'm a <strong>data scientist</strong> who loves the space between a vague business question and a working model. I care about clean experiments, honest metrics, and code other people can maintain.</p>
+            <p>Previously at fintech and e-commerce companies, I've led projects spanning <strong>forecasting, NLP, and experimentation</strong>. I hold an M.S. in Statistics and enjoy mentoring, writing, and open-source work.</p>
+            <p>Outside of work you'll find me trail running, brewing coffee, or tinkering with side projects.</p>
+          </div>
+          <ul class="skills">
+            <li><span>Languages</span><span>Python, SQL, R</span></li>
+            <li><span>ML</span><span>scikit-learn, PyTorch</span></li>
+            <li><span>Data</span><span>Spark, dbt, Airflow</span></li>
+            <li><span>Cloud</span><span>AWS, GCP</span></li>
+            <li><span>Viz</span><span>Plotly, Tableau</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer / Contact -->
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <h2>Let's work together</h2>
+          <p>Open to new roles and consulting. Say hello:</p>
+        </div>
+        <div class="social">
+          <a href="https://www.linkedin.com/in/your-handle" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+            LinkedIn
+          </a>
+          <a href="https://github.com/your-handle" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+      <p class="copyright">© <span id="year">2026</span> Alex Morgan. Built with HTML &amp; CSS.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var navLinks = document.getElementById('navLinks');
+      var menuToggle = document.getElementById('menuToggle');
+      var item = document.getElementById('projectsItem');
+      var btn = document.getElementById('projectsBtn');
+
+      function setDropdown(open) {
+        item.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', String(open));
+      }
+      function setMenu(open) {
+        navLinks.classList.toggle('open', open);
+        menuToggle.setAttribute('aria-expanded', String(open));
+        if (!open) setDropdown(false);
+      }
+
+      // Click / tap / keyboard on Projects toggles dropdown
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        setDropdown(!item.classList.contains('open'));
+      });
+      menuToggle.addEventListener('click', function () {
+        setMenu(!navLinks.classList.contains('open'));
+      });
+
+      // Close on outside click or Escape
+      document.addEventListener('click', function (e) {
+        if (!item.contains(e.target)) setDropdown(false);
+        if (!navLinks.contains(e.target) && !menuToggle.contains(e.target)) setMenu(false);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { setDropdown(false); setMenu(false); btn.focus(); }
+      });
+
+      // Close menus after choosing a link
+      navLinks.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () { setMenu(false); setDropdown(false); });
+      });
+
+      // Highlight active tab on scroll
+      var tabs = {
+        home: navLinks.querySelector('a[href="#home"]'),
+        projects: btn,
+        about: navLinks.querySelector('a[href="#about"]')
+      };
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) {
+            Object.values(tabs).forEach(function (t) { t.classList.remove('active'); });
+            if (tabs[en.target.id]) tabs[en.target.id].classList.add('active');
+          }
+        });
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      ['home', 'projects', 'about'].forEach(function (id) {
+        observer.observe(document.getElementById(id));
+      });
+
+      // Typewriter effect
+      var el = document.getElementById('typed');
+      var text = el.getAttribute('data-text');
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce) { el.textContent = text; }
+      else {
+        var i = 0;
+        (function type() {
+          el.textContent = text.slice(0, ++i);
+          if (i < text.length) setTimeout(type, 45);
+        })();
+      }
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
